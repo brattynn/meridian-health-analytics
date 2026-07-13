@@ -8,6 +8,8 @@ actually use to make decisions.
 **All data is synthetically generated.** There is no real patient, provider, or
 hospital data anywhere in this project — see [Data & privacy](#data--privacy).
 
+You can [view the working dashboard here](https://meridian-health-analytics.vercel.app/) on Vercel.
+
 ## The story
 
 Meridian Health Network operates four hospital sites. This project analyzes two
