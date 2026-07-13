@@ -1,0 +1,50 @@
+{
+  "sql": "-- Executive Overview KPI tiles: network-wide headline numbers, plus the same\n-- rollup per site so the site filter can re-scope the tiles without a re-query.\nselect\n  'All Sites' as site,\n  count(*) as total_encounters,\n  round(avg(case when is_er_visit = 1 then wait_time_minutes end), 1) as avg_er_wait_minutes,\n  round(100.0 * avg(case when is_er_visit = 0 then readmitted_within_30_days end), 1) as readmission_rate_pct,\n  round(avg(cost), 0) as avg_cost_per_case,\n  round(sum(cost), 0) as total_network_cost,\n  round(avg(satisfaction_score), 2) as avg_satisfaction\nfrom encounters\nunion all\nselect\n  site,\n  count(*) as total_encounters,\n  round(avg(case when is_er_visit = 1 then wait_time_minutes end), 1) as avg_er_wait_minutes,\n  round(100.0 * avg(case when is_er_visit = 0 then readmitted_within_30_days end), 1) as readmission_rate_pct,\n  round(avg(cost), 0) as avg_cost_per_case,\n  round(sum(cost), 0) as total_network_cost,\n  round(avg(satisfaction_score), 2) as avg_satisfaction\nfrom encounters\ngroup by site;",
+  "rows": [
+    {
+      "site": "All Sites",
+      "total_encounters": 151006,
+      "avg_er_wait_minutes": 64.7,
+      "readmission_rate_pct": 11.7,
+      "avg_cost_per_case": 6331.0,
+      "total_network_cost": 956016934.0,
+      "avg_satisfaction": 4.05
+    },
+    {
+      "site": "Lakeside General",
+      "total_encounters": 37764,
+      "avg_er_wait_minutes": 64.9,
+      "readmission_rate_pct": 9.6,
+      "avg_cost_per_case": 5529.0,
+      "total_network_cost": 208791097.0,
+      "avg_satisfaction": 4.06
+    },
+    {
+      "site": "Mercy Heights",
+      "total_encounters": 37729,
+      "avg_er_wait_minutes": 64.8,
+      "readmission_rate_pct": 10.4,
+      "avg_cost_per_case": 5790.0,
+      "total_network_cost": 218438321.0,
+      "avg_satisfaction": 4.05
+    },
+    {
+      "site": "Northgate Regional",
+      "total_encounters": 37712,
+      "avg_er_wait_minutes": 64.9,
+      "readmission_rate_pct": 10.8,
+      "avg_cost_per_case": 5960.0,
+      "total_network_cost": 224746897.0,
+      "avg_satisfaction": 4.04
+    },
+    {
+      "site": "Riverside Medical Center",
+      "total_encounters": 37801,
+      "avg_er_wait_minutes": 64.3,
+      "readmission_rate_pct": 15.8,
+      "avg_cost_per_case": 8043.0,
+      "total_network_cost": 304040620.0,
+      "avg_satisfaction": 4.04
+    }
+  ]
+}

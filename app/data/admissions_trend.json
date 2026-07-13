@@ -1,0 +1,725 @@
+{
+  "sql": "-- Monthly encounter volume, split ER vs. inpatient. 'All Sites' rollup plus per-site\n-- rows so the global site filter can re-scope this chart client-side.\nselect\n  'All Sites' as site,\n  strftime('%Y-%m', admit_datetime) as month,\n  sum(case when is_er_visit = 1 then 1 else 0 end) as er_encounters,\n  sum(case when is_er_visit = 0 then 1 else 0 end) as inpatient_encounters\nfrom encounters\ngroup by month\nunion all\nselect\n  site,\n  strftime('%Y-%m', admit_datetime) as month,\n  sum(case when is_er_visit = 1 then 1 else 0 end) as er_encounters,\n  sum(case when is_er_visit = 0 then 1 else 0 end) as inpatient_encounters\nfrom encounters\ngroup by site, month\norder by site, month;",
+  "rows": [
+    {
+      "site": "All Sites",
+      "month": "2024-07",
+      "er_encounters": 2296,
+      "inpatient_encounters": 3515
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-08",
+      "er_encounters": 2281,
+      "inpatient_encounters": 3388
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-09",
+      "er_encounters": 2271,
+      "inpatient_encounters": 3342
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-10",
+      "er_encounters": 2326,
+      "inpatient_encounters": 3532
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-11",
+      "er_encounters": 2282,
+      "inpatient_encounters": 3392
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-12",
+      "er_encounters": 3263,
+      "inpatient_encounters": 4151
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-01",
+      "er_encounters": 3286,
+      "inpatient_encounters": 4309
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-02",
+      "er_encounters": 3005,
+      "inpatient_encounters": 3694
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-03",
+      "er_encounters": 2348,
+      "inpatient_encounters": 3605
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-04",
+      "er_encounters": 2293,
+      "inpatient_encounters": 3472
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-05",
+      "er_encounters": 2438,
+      "inpatient_encounters": 3569
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-06",
+      "er_encounters": 2310,
+      "inpatient_encounters": 3441
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-07",
+      "er_encounters": 2367,
+      "inpatient_encounters": 3689
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-08",
+      "er_encounters": 2392,
+      "inpatient_encounters": 3491
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-09",
+      "er_encounters": 2389,
+      "inpatient_encounters": 3561
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-10",
+      "er_encounters": 2516,
+      "inpatient_encounters": 3816
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-11",
+      "er_encounters": 2355,
+      "inpatient_encounters": 3505
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-12",
+      "er_encounters": 3403,
+      "inpatient_encounters": 4424
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-01",
+      "er_encounters": 3352,
+      "inpatient_encounters": 4282
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-02",
+      "er_encounters": 3079,
+      "inpatient_encounters": 3970
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-03",
+      "er_encounters": 2451,
+      "inpatient_encounters": 3837
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-04",
+      "er_encounters": 2360,
+      "inpatient_encounters": 3665
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-05",
+      "er_encounters": 2455,
+      "inpatient_encounters": 3740
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-06",
+      "er_encounters": 2509,
+      "inpatient_encounters": 3589
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-07",
+      "er_encounters": 579,
+      "inpatient_encounters": 942
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-08",
+      "er_encounters": 597,
+      "inpatient_encounters": 852
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-09",
+      "er_encounters": 555,
+      "inpatient_encounters": 793
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-10",
+      "er_encounters": 622,
+      "inpatient_encounters": 949
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-11",
+      "er_encounters": 547,
+      "inpatient_encounters": 851
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-12",
+      "er_encounters": 816,
+      "inpatient_encounters": 1003
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-01",
+      "er_encounters": 813,
+      "inpatient_encounters": 1091
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-02",
+      "er_encounters": 723,
+      "inpatient_encounters": 904
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-03",
+      "er_encounters": 608,
+      "inpatient_encounters": 957
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-04",
+      "er_encounters": 527,
+      "inpatient_encounters": 829
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-05",
+      "er_encounters": 596,
+      "inpatient_encounters": 834
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-06",
+      "er_encounters": 607,
+      "inpatient_encounters": 822
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-07",
+      "er_encounters": 605,
+      "inpatient_encounters": 998
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-08",
+      "er_encounters": 618,
+      "inpatient_encounters": 850
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-09",
+      "er_encounters": 590,
+      "inpatient_encounters": 921
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-10",
+      "er_encounters": 635,
+      "inpatient_encounters": 961
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-11",
+      "er_encounters": 551,
+      "inpatient_encounters": 841
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-12",
+      "er_encounters": 884,
+      "inpatient_encounters": 1076
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-01",
+      "er_encounters": 843,
+      "inpatient_encounters": 1099
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-02",
+      "er_encounters": 783,
+      "inpatient_encounters": 995
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-03",
+      "er_encounters": 606,
+      "inpatient_encounters": 946
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-04",
+      "er_encounters": 585,
+      "inpatient_encounters": 865
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-05",
+      "er_encounters": 622,
+      "inpatient_encounters": 953
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-06",
+      "er_encounters": 633,
+      "inpatient_encounters": 887
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-07",
+      "er_encounters": 574,
+      "inpatient_encounters": 887
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-08",
+      "er_encounters": 579,
+      "inpatient_encounters": 861
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-09",
+      "er_encounters": 571,
+      "inpatient_encounters": 791
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-10",
+      "er_encounters": 593,
+      "inpatient_encounters": 871
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-11",
+      "er_encounters": 566,
+      "inpatient_encounters": 843
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-12",
+      "er_encounters": 875,
+      "inpatient_encounters": 1061
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-01",
+      "er_encounters": 852,
+      "inpatient_encounters": 1071
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-02",
+      "er_encounters": 762,
+      "inpatient_encounters": 925
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-03",
+      "er_encounters": 597,
+      "inpatient_encounters": 895
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-04",
+      "er_encounters": 560,
+      "inpatient_encounters": 889
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-05",
+      "er_encounters": 597,
+      "inpatient_encounters": 899
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-06",
+      "er_encounters": 602,
+      "inpatient_encounters": 894
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-07",
+      "er_encounters": 615,
+      "inpatient_encounters": 905
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-08",
+      "er_encounters": 571,
+      "inpatient_encounters": 875
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-09",
+      "er_encounters": 604,
+      "inpatient_encounters": 871
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-10",
+      "er_encounters": 625,
+      "inpatient_encounters": 959
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-11",
+      "er_encounters": 622,
+      "inpatient_encounters": 876
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-12",
+      "er_encounters": 806,
+      "inpatient_encounters": 1105
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-01",
+      "er_encounters": 787,
+      "inpatient_encounters": 1043
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-02",
+      "er_encounters": 771,
+      "inpatient_encounters": 963
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-03",
+      "er_encounters": 620,
+      "inpatient_encounters": 972
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-04",
+      "er_encounters": 596,
+      "inpatient_encounters": 927
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-05",
+      "er_encounters": 602,
+      "inpatient_encounters": 927
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-06",
+      "er_encounters": 599,
+      "inpatient_encounters": 873
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-07",
+      "er_encounters": 581,
+      "inpatient_encounters": 833
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-08",
+      "er_encounters": 557,
+      "inpatient_encounters": 838
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-09",
+      "er_encounters": 586,
+      "inpatient_encounters": 863
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-10",
+      "er_encounters": 562,
+      "inpatient_encounters": 825
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-11",
+      "er_encounters": 561,
+      "inpatient_encounters": 854
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-12",
+      "er_encounters": 803,
+      "inpatient_encounters": 1011
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-01",
+      "er_encounters": 823,
+      "inpatient_encounters": 1088
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-02",
+      "er_encounters": 765,
+      "inpatient_encounters": 946
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-03",
+      "er_encounters": 568,
+      "inpatient_encounters": 870
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-04",
+      "er_encounters": 602,
+      "inpatient_encounters": 886
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-05",
+      "er_encounters": 612,
+      "inpatient_encounters": 931
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-06",
+      "er_encounters": 554,
+      "inpatient_encounters": 878
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-07",
+      "er_encounters": 568,
+      "inpatient_encounters": 893
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-08",
+      "er_encounters": 595,
+      "inpatient_encounters": 885
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-09",
+      "er_encounters": 615,
+      "inpatient_encounters": 893
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-10",
+      "er_encounters": 614,
+      "inpatient_encounters": 928
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-11",
+      "er_encounters": 584,
+      "inpatient_encounters": 913
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-12",
+      "er_encounters": 845,
+      "inpatient_encounters": 1123
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-01",
+      "er_encounters": 857,
+      "inpatient_encounters": 1050
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-02",
+      "er_encounters": 744,
+      "inpatient_encounters": 1026
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-03",
+      "er_encounters": 595,
+      "inpatient_encounters": 971
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-04",
+      "er_encounters": 585,
+      "inpatient_encounters": 952
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-05",
+      "er_encounters": 620,
+      "inpatient_encounters": 930
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-06",
+      "er_encounters": 634,
+      "inpatient_encounters": 895
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-07",
+      "er_encounters": 562,
+      "inpatient_encounters": 853
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-08",
+      "er_encounters": 548,
+      "inpatient_encounters": 837
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-09",
+      "er_encounters": 559,
+      "inpatient_encounters": 895
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-10",
+      "er_encounters": 549,
+      "inpatient_encounters": 887
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-11",
+      "er_encounters": 608,
+      "inpatient_encounters": 844
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-12",
+      "er_encounters": 769,
+      "inpatient_encounters": 1076
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-01",
+      "er_encounters": 798,
+      "inpatient_encounters": 1059
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-02",
+      "er_encounters": 755,
+      "inpatient_encounters": 919
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-03",
+      "er_encounters": 575,
+      "inpatient_encounters": 883
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-04",
+      "er_encounters": 604,
+      "inpatient_encounters": 868
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-05",
+      "er_encounters": 633,
+      "inpatient_encounters": 905
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-06",
+      "er_encounters": 547,
+      "inpatient_encounters": 847
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-07",
+      "er_encounters": 579,
+      "inpatient_encounters": 893
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-08",
+      "er_encounters": 608,
+      "inpatient_encounters": 881
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-09",
+      "er_encounters": 580,
+      "inpatient_encounters": 876
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-10",
+      "er_encounters": 642,
+      "inpatient_encounters": 968
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-11",
+      "er_encounters": 598,
+      "inpatient_encounters": 875
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-12",
+      "er_encounters": 868,
+      "inpatient_encounters": 1120
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-01",
+      "er_encounters": 865,
+      "inpatient_encounters": 1090
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-02",
+      "er_encounters": 781,
+      "inpatient_encounters": 986
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-03",
+      "er_encounters": 630,
+      "inpatient_encounters": 948
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-04",
+      "er_encounters": 594,
+      "inpatient_encounters": 921
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-05",
+      "er_encounters": 611,
+      "inpatient_encounters": 930
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-06",
+      "er_encounters": 643,
+      "inpatient_encounters": 934
+    }
+  ]
+}

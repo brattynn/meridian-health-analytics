@@ -1,0 +1,25 @@
+{
+  "sql": "-- Naive network-wide readmission rate by payer type -- NOT department-controlled.\n-- Included deliberately to contrast with readmission_by_payer_controlled.sql on the\n-- Methodology page: this view masks the Medicaid effect because Medicare-heavy\n-- departments (Cardiology, ICU, Oncology) happen to also run higher base readmission rates.\nselect\n  payer_type,\n  count(*) as inpatient_encounters,\n  round(100.0 * avg(readmitted_within_30_days), 1) as readmission_rate_pct\nfrom encounters\nwhere is_er_visit = 0\ngroup by payer_type\norder by readmission_rate_pct desc;",
+  "rows": [
+    {
+      "payer_type": "Medicare",
+      "inpatient_encounters": 30156,
+      "readmission_rate_pct": 12.7
+    },
+    {
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 16833,
+      "readmission_rate_pct": 12.7
+    },
+    {
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 6217,
+      "readmission_rate_pct": 10.6
+    },
+    {
+      "payer_type": "Private",
+      "inpatient_encounters": 35773,
+      "readmission_rate_pct": 10.5
+    }
+  ]
+}

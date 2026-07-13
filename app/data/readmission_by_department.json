@@ -1,0 +1,185 @@
+{
+  "sql": "-- 30-day readmission rate by department (inpatient departments only). 'All Sites'\n-- rollup plus per-site rows for the global site filter.\nselect\n  'All Sites' as site,\n  department,\n  count(*) as inpatient_encounters,\n  round(100.0 * avg(readmitted_within_30_days), 1) as readmission_rate_pct\nfrom encounters\nwhere is_er_visit = 0\ngroup by department\nunion all\nselect\n  site,\n  department,\n  count(*) as inpatient_encounters,\n  round(100.0 * avg(readmitted_within_30_days), 1) as readmission_rate_pct\nfrom encounters\nwhere is_er_visit = 0\ngroup by site, department\norder by site, readmission_rate_pct desc;",
+  "rows": [
+    {
+      "site": "All Sites",
+      "department": "Cardiology",
+      "inpatient_encounters": 15742,
+      "readmission_rate_pct": 17.7
+    },
+    {
+      "site": "All Sites",
+      "department": "ICU",
+      "inpatient_encounters": 7825,
+      "readmission_rate_pct": 13.8
+    },
+    {
+      "site": "All Sites",
+      "department": "Oncology",
+      "inpatient_encounters": 10434,
+      "readmission_rate_pct": 12.5
+    },
+    {
+      "site": "All Sites",
+      "department": "General Medicine",
+      "inpatient_encounters": 27493,
+      "readmission_rate_pct": 11.3
+    },
+    {
+      "site": "All Sites",
+      "department": "Orthopedics",
+      "inpatient_encounters": 13007,
+      "readmission_rate_pct": 9.8
+    },
+    {
+      "site": "All Sites",
+      "department": "Pediatrics",
+      "inpatient_encounters": 14478,
+      "readmission_rate_pct": 5.8
+    },
+    {
+      "site": "Lakeside General",
+      "department": "Cardiology",
+      "inpatient_encounters": 3884,
+      "readmission_rate_pct": 14.7
+    },
+    {
+      "site": "Lakeside General",
+      "department": "ICU",
+      "inpatient_encounters": 1985,
+      "readmission_rate_pct": 11.3
+    },
+    {
+      "site": "Lakeside General",
+      "department": "Oncology",
+      "inpatient_encounters": 2628,
+      "readmission_rate_pct": 10.8
+    },
+    {
+      "site": "Lakeside General",
+      "department": "General Medicine",
+      "inpatient_encounters": 6877,
+      "readmission_rate_pct": 8.9
+    },
+    {
+      "site": "Lakeside General",
+      "department": "Orthopedics",
+      "inpatient_encounters": 3227,
+      "readmission_rate_pct": 8.3
+    },
+    {
+      "site": "Lakeside General",
+      "department": "Pediatrics",
+      "inpatient_encounters": 3618,
+      "readmission_rate_pct": 5.0
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "Cardiology",
+      "inpatient_encounters": 3988,
+      "readmission_rate_pct": 16.5
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "ICU",
+      "inpatient_encounters": 1963,
+      "readmission_rate_pct": 12.6
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "Oncology",
+      "inpatient_encounters": 2536,
+      "readmission_rate_pct": 11.2
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "General Medicine",
+      "inpatient_encounters": 6785,
+      "readmission_rate_pct": 10.4
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "Orthopedics",
+      "inpatient_encounters": 3270,
+      "readmission_rate_pct": 7.7
+    },
+    {
+      "site": "Mercy Heights",
+      "department": "Pediatrics",
+      "inpatient_encounters": 3641,
+      "readmission_rate_pct": 4.6
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "Cardiology",
+      "inpatient_encounters": 3923,
+      "readmission_rate_pct": 15.6
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "ICU",
+      "inpatient_encounters": 1938,
+      "readmission_rate_pct": 12.7
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "Oncology",
+      "inpatient_encounters": 2619,
+      "readmission_rate_pct": 11.9
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "General Medicine",
+      "inpatient_encounters": 6916,
+      "readmission_rate_pct": 10.6
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "Orthopedics",
+      "inpatient_encounters": 3262,
+      "readmission_rate_pct": 9.2
+    },
+    {
+      "site": "Northgate Regional",
+      "department": "Pediatrics",
+      "inpatient_encounters": 3624,
+      "readmission_rate_pct": 5.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "Cardiology",
+      "inpatient_encounters": 3947,
+      "readmission_rate_pct": 24.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "ICU",
+      "inpatient_encounters": 1939,
+      "readmission_rate_pct": 18.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "Oncology",
+      "inpatient_encounters": 2651,
+      "readmission_rate_pct": 16.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "General Medicine",
+      "inpatient_encounters": 6915,
+      "readmission_rate_pct": 15.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "Orthopedics",
+      "inpatient_encounters": 3248,
+      "readmission_rate_pct": 13.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "department": "Pediatrics",
+      "inpatient_encounters": 3595,
+      "readmission_rate_pct": 7.5
+    }
+  ]
+}

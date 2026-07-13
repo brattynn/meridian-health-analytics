@@ -1,0 +1,149 @@
+{
+  "sql": "-- Department-controlled readmission rate by payer type. Within every single\n-- department, Medicaid patients have the highest 30-day readmission rate --\n-- the effect the naive network-wide breakdown (readmission_by_payer_naive.sql) hides.\nselect\n  department,\n  payer_type,\n  count(*) as inpatient_encounters,\n  round(100.0 * avg(readmitted_within_30_days), 1) as readmission_rate_pct\nfrom encounters\nwhere is_er_visit = 0\ngroup by department, payer_type\norder by department, readmission_rate_pct desc;",
+  "rows": [
+    {
+      "department": "Cardiology",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 1881,
+      "readmission_rate_pct": 21.3
+    },
+    {
+      "department": "Cardiology",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 954,
+      "readmission_rate_pct": 17.4
+    },
+    {
+      "department": "Cardiology",
+      "payer_type": "Private",
+      "inpatient_encounters": 5076,
+      "readmission_rate_pct": 17.4
+    },
+    {
+      "department": "Cardiology",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 7831,
+      "readmission_rate_pct": 17.0
+    },
+    {
+      "department": "General Medicine",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 5189,
+      "readmission_rate_pct": 13.9
+    },
+    {
+      "department": "General Medicine",
+      "payer_type": "Private",
+      "inpatient_encounters": 11461,
+      "readmission_rate_pct": 10.9
+    },
+    {
+      "department": "General Medicine",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 8841,
+      "readmission_rate_pct": 10.6
+    },
+    {
+      "department": "General Medicine",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 2002,
+      "readmission_rate_pct": 10.1
+    },
+    {
+      "department": "ICU",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 911,
+      "readmission_rate_pct": 15.3
+    },
+    {
+      "department": "ICU",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 3922,
+      "readmission_rate_pct": 14.4
+    },
+    {
+      "department": "ICU",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 509,
+      "readmission_rate_pct": 13.2
+    },
+    {
+      "department": "ICU",
+      "payer_type": "Private",
+      "inpatient_encounters": 2483,
+      "readmission_rate_pct": 12.5
+    },
+    {
+      "department": "Oncology",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 1214,
+      "readmission_rate_pct": 16.8
+    },
+    {
+      "department": "Oncology",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 5182,
+      "readmission_rate_pct": 12.1
+    },
+    {
+      "department": "Oncology",
+      "payer_type": "Private",
+      "inpatient_encounters": 3392,
+      "readmission_rate_pct": 11.8
+    },
+    {
+      "department": "Oncology",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 646,
+      "readmission_rate_pct": 11.3
+    },
+    {
+      "department": "Orthopedics",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 2506,
+      "readmission_rate_pct": 12.7
+    },
+    {
+      "department": "Orthopedics",
+      "payer_type": "Private",
+      "inpatient_encounters": 5484,
+      "readmission_rate_pct": 9.6
+    },
+    {
+      "department": "Orthopedics",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 928,
+      "readmission_rate_pct": 9.4
+    },
+    {
+      "department": "Orthopedics",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 4089,
+      "readmission_rate_pct": 8.3
+    },
+    {
+      "department": "Pediatrics",
+      "payer_type": "Medicaid",
+      "inpatient_encounters": 5132,
+      "readmission_rate_pct": 6.9
+    },
+    {
+      "department": "Pediatrics",
+      "payer_type": "Medicare",
+      "inpatient_encounters": 291,
+      "readmission_rate_pct": 6.2
+    },
+    {
+      "department": "Pediatrics",
+      "payer_type": "Self-pay",
+      "inpatient_encounters": 1178,
+      "readmission_rate_pct": 5.3
+    },
+    {
+      "department": "Pediatrics",
+      "payer_type": "Private",
+      "inpatient_encounters": 7877,
+      "readmission_rate_pct": 5.1
+    }
+  ]
+}

@@ -1,0 +1,3001 @@
+{
+  "sql": "-- Weekly ER staffing ratio vs. average ER wait time, network-wide.\n-- One row per (site, ISO week): relates the staffing shortfall directly to the wait-time outcome.\nwith weekly_staffing as (\n  select\n    site,\n    strftime('%Y-%W', date) as week,\n    avg(1.0 * actual_staff / scheduled_staff) as staffing_ratio,\n    sum(overtime_hours) as overtime_hours\n  from staffing\n  where department = 'Emergency'\n  group by site, week\n),\nweekly_wait as (\n  select\n    site,\n    strftime('%Y-%W', admit_datetime) as week,\n    avg(wait_time_minutes) as avg_wait_minutes\n  from encounters\n  where is_er_visit = 1\n  group by site, week\n)\nselect\n  s.site,\n  s.week,\n  round(s.staffing_ratio, 2) as staffing_ratio,\n  round(s.overtime_hours, 1) as overtime_hours,\n  round(w.avg_wait_minutes, 1) as avg_wait_minutes\nfrom weekly_staffing s\njoin weekly_wait w on s.site = w.site and s.week = w.week\norder by s.site, s.week;",
+  "rows": [
+    {
+      "site": "Lakeside General",
+      "week": "2024-27",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 9.7,
+      "avg_wait_minutes": 54.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-28",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 15.1,
+      "avg_wait_minutes": 56.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-29",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 12.7,
+      "avg_wait_minutes": 56.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-30",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.2,
+      "avg_wait_minutes": 56.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-31",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 12.3,
+      "avg_wait_minutes": 55.6
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-32",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 8.4,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-33",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 3.6,
+      "avg_wait_minutes": 55.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-34",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.6,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-35",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.5,
+      "avg_wait_minutes": 52.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-36",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.7,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-37",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 10.3,
+      "avg_wait_minutes": 53.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-38",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.5,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-39",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 7.8,
+      "avg_wait_minutes": 53.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-40",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 19.1,
+      "avg_wait_minutes": 57.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-41",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.8,
+      "avg_wait_minutes": 48.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-42",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.2,
+      "avg_wait_minutes": 49.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-43",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 6.8,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-44",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 6.5,
+      "avg_wait_minutes": 52.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-45",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.8,
+      "avg_wait_minutes": 50.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-46",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.3,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-47",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.4,
+      "avg_wait_minutes": 54.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-48",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 16.9,
+      "avg_wait_minutes": 58.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-49",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 41.3,
+      "avg_wait_minutes": 87.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-50",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 43.4,
+      "avg_wait_minutes": 90.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-51",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 42.7,
+      "avg_wait_minutes": 83.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-52",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 37.6,
+      "avg_wait_minutes": 86.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2024-53",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 13.4,
+      "avg_wait_minutes": 114.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-00",
+      "staffing_ratio": 0.85,
+      "overtime_hours": 29.2,
+      "avg_wait_minutes": 74.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-01",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 40.3,
+      "avg_wait_minutes": 96.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-02",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 38.7,
+      "avg_wait_minutes": 88.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-03",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 48.8,
+      "avg_wait_minutes": 98.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-04",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 47.1,
+      "avg_wait_minutes": 96.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-05",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 38.4,
+      "avg_wait_minutes": 81.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-06",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 48.7,
+      "avg_wait_minutes": 90.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-07",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 43.1,
+      "avg_wait_minutes": 80.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-08",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 35.4,
+      "avg_wait_minutes": 79.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-09",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 10.3,
+      "avg_wait_minutes": 54.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-10",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.0,
+      "avg_wait_minutes": 52.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-11",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.1,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-12",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 2.8,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-13",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 4.7,
+      "avg_wait_minutes": 49.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-14",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-15",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-16",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.7,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-17",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.4,
+      "avg_wait_minutes": 52.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-18",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.1,
+      "avg_wait_minutes": 52.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-19",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 11.1,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-20",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.5,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-21",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.5,
+      "avg_wait_minutes": 51.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-22",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 9.2,
+      "avg_wait_minutes": 55.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-23",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 12.3,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-24",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 13.7,
+      "avg_wait_minutes": 57.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-25",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.4,
+      "avg_wait_minutes": 50.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-26",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.8,
+      "avg_wait_minutes": 50.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-27",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 14.6,
+      "avg_wait_minutes": 50.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-28",
+      "staffing_ratio": 1.05,
+      "overtime_hours": 1.7,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-29",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 3.3,
+      "avg_wait_minutes": 52.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-30",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.5,
+      "avg_wait_minutes": 51.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-31",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 49.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-32",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.7,
+      "avg_wait_minutes": 52.6
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-33",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.9,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-34",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.4,
+      "avg_wait_minutes": 53.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-35",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.2,
+      "avg_wait_minutes": 52.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-36",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.9,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-37",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 1.9,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-38",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.7,
+      "avg_wait_minutes": 50.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-39",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.5,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-40",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.2,
+      "avg_wait_minutes": 54.6
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-41",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.2,
+      "avg_wait_minutes": 53.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-42",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.8,
+      "avg_wait_minutes": 58.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-43",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 2.0,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-44",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 54.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-45",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.5,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-46",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.9,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-47",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 9.0,
+      "avg_wait_minutes": 56.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-48",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 42.6,
+      "avg_wait_minutes": 84.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-49",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 52.1,
+      "avg_wait_minutes": 95.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-50",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 47.6,
+      "avg_wait_minutes": 92.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-51",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 59.7,
+      "avg_wait_minutes": 98.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2025-52",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 16.7,
+      "avg_wait_minutes": 114.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-00",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 17.5,
+      "avg_wait_minutes": 70.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-01",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 49.8,
+      "avg_wait_minutes": 107.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-02",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 45.7,
+      "avg_wait_minutes": 87.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-03",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 57.1,
+      "avg_wait_minutes": 89.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-04",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 47.0,
+      "avg_wait_minutes": 96.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-05",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 51.5,
+      "avg_wait_minutes": 101.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-06",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 61.8,
+      "avg_wait_minutes": 96.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-07",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 48.9,
+      "avg_wait_minutes": 90.7
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-08",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 32.1,
+      "avg_wait_minutes": 94.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-09",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.4,
+      "avg_wait_minutes": 50.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-10",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.7,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-11",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.2,
+      "avg_wait_minutes": 50.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-12",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 12.8,
+      "avg_wait_minutes": 55.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-13",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.3,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-14",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.0,
+      "avg_wait_minutes": 50.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-15",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.8,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-16",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.6,
+      "avg_wait_minutes": 58.3
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-17",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.7,
+      "avg_wait_minutes": 50.6
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-18",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 7.7,
+      "avg_wait_minutes": 53.0
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-19",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 3.6,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-20",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.6,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-21",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.2,
+      "avg_wait_minutes": 48.9
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-22",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.5,
+      "avg_wait_minutes": 51.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-23",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.0,
+      "avg_wait_minutes": 50.4
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-24",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.4,
+      "avg_wait_minutes": 53.5
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-25",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 3.4,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Lakeside General",
+      "week": "2026-26",
+      "staffing_ratio": 0.81,
+      "overtime_hours": 10.4,
+      "avg_wait_minutes": 70.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-27",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 12.3,
+      "avg_wait_minutes": 53.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-28",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.9,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-29",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.3,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-30",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 1.6,
+      "avg_wait_minutes": 51.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-31",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.8,
+      "avg_wait_minutes": 51.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-32",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.1,
+      "avg_wait_minutes": 50.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-33",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 2.7,
+      "avg_wait_minutes": 51.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-34",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.0,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-35",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 50.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-36",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-37",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 7.7,
+      "avg_wait_minutes": 57.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-38",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 58.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-39",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 50.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-40",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.8,
+      "avg_wait_minutes": 56.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-41",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 5.5,
+      "avg_wait_minutes": 52.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-42",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.7,
+      "avg_wait_minutes": 52.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-43",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 6.2,
+      "avg_wait_minutes": 49.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-44",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 3.3,
+      "avg_wait_minutes": 50.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-45",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.3,
+      "avg_wait_minutes": 52.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-46",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.5,
+      "avg_wait_minutes": 50.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-47",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.5,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-48",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 22.4,
+      "avg_wait_minutes": 58.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-49",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 42.8,
+      "avg_wait_minutes": 97.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-50",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 45.0,
+      "avg_wait_minutes": 98.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-51",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 36.9,
+      "avg_wait_minutes": 81.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-52",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 50.8,
+      "avg_wait_minutes": 93.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2024-53",
+      "staffing_ratio": 0.63,
+      "overtime_hours": 25.9,
+      "avg_wait_minutes": 139.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-00",
+      "staffing_ratio": 0.85,
+      "overtime_hours": 25.7,
+      "avg_wait_minutes": 77.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-01",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 53.7,
+      "avg_wait_minutes": 92.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-02",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 49.7,
+      "avg_wait_minutes": 90.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-03",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 51.1,
+      "avg_wait_minutes": 86.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-04",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 49.5,
+      "avg_wait_minutes": 84.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-05",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 38.1,
+      "avg_wait_minutes": 87.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-06",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 52.5,
+      "avg_wait_minutes": 86.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-07",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 34.2,
+      "avg_wait_minutes": 84.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-08",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 35.8,
+      "avg_wait_minutes": 83.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-09",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 7.4,
+      "avg_wait_minutes": 55.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-10",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.4,
+      "avg_wait_minutes": 51.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-11",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 13.4,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-12",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.1,
+      "avg_wait_minutes": 51.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-13",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 10.5,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-14",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.7,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-15",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.9,
+      "avg_wait_minutes": 54.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-16",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 14.7,
+      "avg_wait_minutes": 61.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-17",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.3,
+      "avg_wait_minutes": 55.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-18",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.5,
+      "avg_wait_minutes": 54.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-19",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 54.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-20",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.8,
+      "avg_wait_minutes": 53.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-21",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 1.8,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-22",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.0,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-23",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.1,
+      "avg_wait_minutes": 55.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-24",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 1.8,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-25",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.3,
+      "avg_wait_minutes": 55.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-26",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.6,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-27",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 14.2,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-28",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 10.8,
+      "avg_wait_minutes": 55.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-29",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 11.7,
+      "avg_wait_minutes": 55.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-30",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 10.1,
+      "avg_wait_minutes": 52.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-31",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.0,
+      "avg_wait_minutes": 54.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-32",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.8,
+      "avg_wait_minutes": 51.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-33",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 51.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-34",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.5,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-35",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-36",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 6.7,
+      "avg_wait_minutes": 51.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-37",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.5,
+      "avg_wait_minutes": 49.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-38",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.5,
+      "avg_wait_minutes": 52.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-39",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.9,
+      "avg_wait_minutes": 50.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-40",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.9,
+      "avg_wait_minutes": 58.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-41",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.1,
+      "avg_wait_minutes": 54.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-42",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.6,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-43",
+      "staffing_ratio": 1.05,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-44",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.4,
+      "avg_wait_minutes": 52.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-45",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 15.8,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-46",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.6,
+      "avg_wait_minutes": 49.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-47",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 3.0,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-48",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 49.5,
+      "avg_wait_minutes": 101.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-49",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 44.2,
+      "avg_wait_minutes": 86.0
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-50",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 50.6,
+      "avg_wait_minutes": 95.9
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-51",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 58.5,
+      "avg_wait_minutes": 104.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2025-52",
+      "staffing_ratio": 0.83,
+      "overtime_hours": 19.2,
+      "avg_wait_minutes": 94.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-00",
+      "staffing_ratio": 0.81,
+      "overtime_hours": 25.2,
+      "avg_wait_minutes": 76.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-01",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 57.2,
+      "avg_wait_minutes": 91.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-02",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 48.1,
+      "avg_wait_minutes": 87.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-03",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 52.3,
+      "avg_wait_minutes": 95.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-04",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 47.0,
+      "avg_wait_minutes": 106.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-05",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 37.3,
+      "avg_wait_minutes": 81.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-06",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 33.3,
+      "avg_wait_minutes": 91.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-07",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 38.6,
+      "avg_wait_minutes": 86.3
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-08",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 49.2,
+      "avg_wait_minutes": 100.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-09",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 16.9,
+      "avg_wait_minutes": 52.5
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-10",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.6,
+      "avg_wait_minutes": 52.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-11",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-12",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.5,
+      "avg_wait_minutes": 52.2
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-13",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 5.9,
+      "avg_wait_minutes": 52.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-14",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.0,
+      "avg_wait_minutes": 50.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-15",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.1,
+      "avg_wait_minutes": 50.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-16",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 1.9,
+      "avg_wait_minutes": 53.8
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-17",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.0,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-18",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 54.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-19",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.7,
+      "avg_wait_minutes": 47.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-20",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.2,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-21",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.8,
+      "avg_wait_minutes": 51.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-22",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 50.6
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-23",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 10.4,
+      "avg_wait_minutes": 57.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-24",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.5,
+      "avg_wait_minutes": 52.4
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-25",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 1.8,
+      "avg_wait_minutes": 48.7
+    },
+    {
+      "site": "Mercy Heights",
+      "week": "2026-26",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 5.8,
+      "avg_wait_minutes": 69.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-27",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 6.8,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-28",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.7,
+      "avg_wait_minutes": 57.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-29",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 12.4,
+      "avg_wait_minutes": 54.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-30",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 6.9,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-31",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.9,
+      "avg_wait_minutes": 54.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-32",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 13.0,
+      "avg_wait_minutes": 52.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-33",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.6,
+      "avg_wait_minutes": 52.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-34",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.6,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-35",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.5,
+      "avg_wait_minutes": 50.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-36",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.8,
+      "avg_wait_minutes": 50.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-37",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 13.6,
+      "avg_wait_minutes": 56.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-38",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-39",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.6,
+      "avg_wait_minutes": 50.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-40",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-41",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 6.1,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-42",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 3.0,
+      "avg_wait_minutes": 52.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-43",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.0,
+      "avg_wait_minutes": 52.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-44",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 47.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-45",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 45.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-46",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.0,
+      "avg_wait_minutes": 48.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-47",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.2,
+      "avg_wait_minutes": 53.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-48",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 17.0,
+      "avg_wait_minutes": 57.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-49",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 43.0,
+      "avg_wait_minutes": 88.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-50",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 41.9,
+      "avg_wait_minutes": 90.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-51",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 49.0,
+      "avg_wait_minutes": 81.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-52",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 44.4,
+      "avg_wait_minutes": 89.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2024-53",
+      "staffing_ratio": 0.69,
+      "overtime_hours": 18.0,
+      "avg_wait_minutes": 118.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-00",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 33.0,
+      "avg_wait_minutes": 79.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-01",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 47.3,
+      "avg_wait_minutes": 87.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-02",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 42.5,
+      "avg_wait_minutes": 96.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-03",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 47.1,
+      "avg_wait_minutes": 91.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-04",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 45.2,
+      "avg_wait_minutes": 86.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-05",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 47.6,
+      "avg_wait_minutes": 88.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-06",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 49.3,
+      "avg_wait_minutes": 87.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-07",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 38.9,
+      "avg_wait_minutes": 81.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-08",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 39.5,
+      "avg_wait_minutes": 102.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-09",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 8.7,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-10",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.7,
+      "avg_wait_minutes": 48.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-11",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.9,
+      "avg_wait_minutes": 49.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-12",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 6.1,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-13",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 9.8,
+      "avg_wait_minutes": 52.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-14",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 8.0,
+      "avg_wait_minutes": 49.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-15",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.8,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-16",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.4,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-17",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.1,
+      "avg_wait_minutes": 50.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-18",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.0,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-19",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.8,
+      "avg_wait_minutes": 54.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-20",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 13.5,
+      "avg_wait_minutes": 54.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-21",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.2,
+      "avg_wait_minutes": 54.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-22",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-23",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-24",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.0,
+      "avg_wait_minutes": 48.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-25",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.0,
+      "avg_wait_minutes": 51.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-26",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.1,
+      "avg_wait_minutes": 58.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-27",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 2.4,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-28",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 12.1,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-29",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.8,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-30",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 11.8,
+      "avg_wait_minutes": 54.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-31",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.9,
+      "avg_wait_minutes": 56.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-32",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 5.8,
+      "avg_wait_minutes": 53.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-33",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 11.9,
+      "avg_wait_minutes": 51.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-34",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 15.0,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-35",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.2,
+      "avg_wait_minutes": 54.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-36",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.1,
+      "avg_wait_minutes": 55.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-37",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 53.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-38",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 7.9,
+      "avg_wait_minutes": 58.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-39",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 3.0,
+      "avg_wait_minutes": 50.9
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-40",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.6,
+      "avg_wait_minutes": 50.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-41",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.8,
+      "avg_wait_minutes": 53.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-42",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 14.8,
+      "avg_wait_minutes": 57.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-43",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.6,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-44",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 54.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-45",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.9,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-46",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.2,
+      "avg_wait_minutes": 56.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-47",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.8,
+      "avg_wait_minutes": 55.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-48",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 60.1,
+      "avg_wait_minutes": 92.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-49",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 28.5,
+      "avg_wait_minutes": 80.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-50",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 44.1,
+      "avg_wait_minutes": 88.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-51",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 44.8,
+      "avg_wait_minutes": 91.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2025-52",
+      "staffing_ratio": 0.83,
+      "overtime_hours": 16.2,
+      "avg_wait_minutes": 124.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-00",
+      "staffing_ratio": 0.81,
+      "overtime_hours": 29.6,
+      "avg_wait_minutes": 72.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-01",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 46.3,
+      "avg_wait_minutes": 91.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-02",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 53.2,
+      "avg_wait_minutes": 92.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-03",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 54.5,
+      "avg_wait_minutes": 96.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-04",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 43.0,
+      "avg_wait_minutes": 86.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-05",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 53.4,
+      "avg_wait_minutes": 96.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-06",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 51.3,
+      "avg_wait_minutes": 99.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-07",
+      "staffing_ratio": 0.8,
+      "overtime_hours": 45.9,
+      "avg_wait_minutes": 92.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-08",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 42.2,
+      "avg_wait_minutes": 104.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-09",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.3,
+      "avg_wait_minutes": 51.2
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-10",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 56.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-11",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 13.5,
+      "avg_wait_minutes": 62.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-12",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.3,
+      "avg_wait_minutes": 55.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-13",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 14.4,
+      "avg_wait_minutes": 58.4
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-14",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.5,
+      "avg_wait_minutes": 50.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-15",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 11.9,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-16",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 10.5,
+      "avg_wait_minutes": 59.0
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-17",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 6.3,
+      "avg_wait_minutes": 51.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-18",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.8,
+      "avg_wait_minutes": 55.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-19",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.8,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-20",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.1,
+      "avg_wait_minutes": 54.5
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-21",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.8,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-22",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.3,
+      "avg_wait_minutes": 50.6
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-23",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.4,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-24",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 17.1,
+      "avg_wait_minutes": 61.3
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-25",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.6,
+      "avg_wait_minutes": 51.1
+    },
+    {
+      "site": "Northgate Regional",
+      "week": "2026-26",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 6.0,
+      "avg_wait_minutes": 66.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-27",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.3,
+      "avg_wait_minutes": 54.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-28",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.2,
+      "avg_wait_minutes": 50.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-29",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 6.1,
+      "avg_wait_minutes": 53.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-30",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 48.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-31",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 12.6,
+      "avg_wait_minutes": 52.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-32",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.7,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-33",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 3.8,
+      "avg_wait_minutes": 52.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-34",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 7.2,
+      "avg_wait_minutes": 60.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-35",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 13.1,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-36",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 51.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-37",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 13.2,
+      "avg_wait_minutes": 54.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-38",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 46.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-39",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.2,
+      "avg_wait_minutes": 57.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-40",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 5.4,
+      "avg_wait_minutes": 51.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-41",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 3.4,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-42",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 4.4,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-43",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 11.0,
+      "avg_wait_minutes": 56.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-44",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.7,
+      "avg_wait_minutes": 53.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-45",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 6.7,
+      "avg_wait_minutes": 52.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-46",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.0,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-47",
+      "staffing_ratio": 0.89,
+      "overtime_hours": 17.3,
+      "avg_wait_minutes": 55.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-48",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.0,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-49",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 39.6,
+      "avg_wait_minutes": 79.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-50",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 43.7,
+      "avg_wait_minutes": 85.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-51",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 48.3,
+      "avg_wait_minutes": 94.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-52",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 45.7,
+      "avg_wait_minutes": 84.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2024-53",
+      "staffing_ratio": 0.69,
+      "overtime_hours": 17.5,
+      "avg_wait_minutes": 133.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-00",
+      "staffing_ratio": 0.85,
+      "overtime_hours": 28.2,
+      "avg_wait_minutes": 79.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-01",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 37.7,
+      "avg_wait_minutes": 91.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-02",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 52.4,
+      "avg_wait_minutes": 95.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-03",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 35.6,
+      "avg_wait_minutes": 89.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-04",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 37.8,
+      "avg_wait_minutes": 81.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-05",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 44.0,
+      "avg_wait_minutes": 80.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-06",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 31.3,
+      "avg_wait_minutes": 83.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-07",
+      "staffing_ratio": 0.86,
+      "overtime_hours": 40.3,
+      "avg_wait_minutes": 81.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-08",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 31.8,
+      "avg_wait_minutes": 85.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-09",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.3,
+      "avg_wait_minutes": 51.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-10",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 5.2,
+      "avg_wait_minutes": 50.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-11",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.8,
+      "avg_wait_minutes": 53.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-12",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 50.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-13",
+      "staffing_ratio": 1.04,
+      "overtime_hours": 1.9,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-14",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.6,
+      "avg_wait_minutes": 54.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-15",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.9,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-16",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 7.9,
+      "avg_wait_minutes": 52.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-17",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 54.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-18",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.0,
+      "avg_wait_minutes": 55.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-19",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 1.9,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-20",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 4.1,
+      "avg_wait_minutes": 53.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-21",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.2,
+      "avg_wait_minutes": 55.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-22",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.3,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-23",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 3.5,
+      "avg_wait_minutes": 48.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-24",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 14.3,
+      "avg_wait_minutes": 61.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-25",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 13.2,
+      "avg_wait_minutes": 55.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-26",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 55.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-27",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 15.9,
+      "avg_wait_minutes": 55.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-28",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.2,
+      "avg_wait_minutes": 56.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-29",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 2.9,
+      "avg_wait_minutes": 50.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-30",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 48.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-31",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.6,
+      "avg_wait_minutes": 49.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-32",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 10.0,
+      "avg_wait_minutes": 55.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-33",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 3.8,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-34",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 0.0,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-35",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 8.6,
+      "avg_wait_minutes": 53.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-36",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.6,
+      "avg_wait_minutes": 50.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-37",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 2.8,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-38",
+      "staffing_ratio": 1.02,
+      "overtime_hours": 4.0,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-39",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 5.8,
+      "avg_wait_minutes": 49.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-40",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.9,
+      "avg_wait_minutes": 50.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-41",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 11.4,
+      "avg_wait_minutes": 59.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-42",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.5,
+      "avg_wait_minutes": 54.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-43",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.7,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-44",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 10.0,
+      "avg_wait_minutes": 52.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-45",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 10.4,
+      "avg_wait_minutes": 54.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-46",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 7.9,
+      "avg_wait_minutes": 50.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-47",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 12.5,
+      "avg_wait_minutes": 54.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-48",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 50.3,
+      "avg_wait_minutes": 89.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-49",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 52.1,
+      "avg_wait_minutes": 105.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-50",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 39.5,
+      "avg_wait_minutes": 85.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-51",
+      "staffing_ratio": 0.73,
+      "overtime_hours": 47.5,
+      "avg_wait_minutes": 93.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2025-52",
+      "staffing_ratio": 0.71,
+      "overtime_hours": 30.5,
+      "avg_wait_minutes": 116.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-00",
+      "staffing_ratio": 0.84,
+      "overtime_hours": 21.2,
+      "avg_wait_minutes": 71.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-01",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 45.2,
+      "avg_wait_minutes": 85.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-02",
+      "staffing_ratio": 0.88,
+      "overtime_hours": 35.9,
+      "avg_wait_minutes": 89.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-03",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 49.1,
+      "avg_wait_minutes": 92.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-04",
+      "staffing_ratio": 0.79,
+      "overtime_hours": 49.5,
+      "avg_wait_minutes": 88.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-05",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 51.9,
+      "avg_wait_minutes": 92.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-06",
+      "staffing_ratio": 0.75,
+      "overtime_hours": 57.9,
+      "avg_wait_minutes": 89.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-07",
+      "staffing_ratio": 0.77,
+      "overtime_hours": 58.2,
+      "avg_wait_minutes": 102.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-08",
+      "staffing_ratio": 0.82,
+      "overtime_hours": 41.4,
+      "avg_wait_minutes": 91.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-09",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 11.4,
+      "avg_wait_minutes": 53.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-10",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.5,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-11",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-12",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 15.1,
+      "avg_wait_minutes": 57.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-13",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.1,
+      "avg_wait_minutes": 52.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-14",
+      "staffing_ratio": 0.91,
+      "overtime_hours": 17.3,
+      "avg_wait_minutes": 56.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-15",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 8.4,
+      "avg_wait_minutes": 52.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-16",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.2,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-17",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 11.3,
+      "avg_wait_minutes": 53.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-18",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 6.2,
+      "avg_wait_minutes": 51.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-19",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.8,
+      "avg_wait_minutes": 54.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-20",
+      "staffing_ratio": 0.95,
+      "overtime_hours": 9.0,
+      "avg_wait_minutes": 51.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-21",
+      "staffing_ratio": 0.98,
+      "overtime_hours": 4.9,
+      "avg_wait_minutes": 51.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-22",
+      "staffing_ratio": 0.93,
+      "overtime_hours": 8.9,
+      "avg_wait_minutes": 53.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-23",
+      "staffing_ratio": 1.0,
+      "overtime_hours": 5.3,
+      "avg_wait_minutes": 49.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-24",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 9.1,
+      "avg_wait_minutes": 54.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-25",
+      "staffing_ratio": 0.96,
+      "overtime_hours": 6.7,
+      "avg_wait_minutes": 54.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "week": "2026-26",
+      "staffing_ratio": 0.81,
+      "overtime_hours": 9.9,
+      "avg_wait_minutes": 75.7
+    }
+  ]
+}

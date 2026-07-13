@@ -1,0 +1,2945 @@
+{
+  "sql": "-- Average ER wait time by weekday x month. 'All Sites' rollup plus per-site rows\n-- for the global site filter. Surfaces the Monday + flu-season pattern.\nselect\n  'All Sites' as site,\n  case cast(strftime('%w', admit_datetime) as integer)\n    when 0 then 'Sun' when 1 then 'Mon' when 2 then 'Tue' when 3 then 'Wed'\n    when 4 then 'Thu' when 5 then 'Fri' else 'Sat'\n  end as weekday,\n  cast(strftime('%w', admit_datetime) as integer) as weekday_index,\n  cast(strftime('%m', admit_datetime) as integer) as month_index,\n  round(avg(wait_time_minutes), 1) as avg_wait_minutes\nfrom encounters\nwhere is_er_visit = 1\ngroup by weekday, weekday_index, month_index\nunion all\nselect\n  site,\n  case cast(strftime('%w', admit_datetime) as integer)\n    when 0 then 'Sun' when 1 then 'Mon' when 2 then 'Tue' when 3 then 'Wed'\n    when 4 then 'Thu' when 5 then 'Fri' else 'Sat'\n  end as weekday,\n  cast(strftime('%w', admit_datetime) as integer) as weekday_index,\n  cast(strftime('%m', admit_datetime) as integer) as month_index,\n  round(avg(wait_time_minutes), 1) as avg_wait_minutes\nfrom encounters\nwhere is_er_visit = 1\ngroup by site, weekday, weekday_index, month_index\norder by site, weekday_index, month_index;",
+  "rows": [
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 1,
+      "avg_wait_minutes": 69.3
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 2,
+      "avg_wait_minutes": 70.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 3,
+      "avg_wait_minutes": 43.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 4,
+      "avg_wait_minutes": 42.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 5,
+      "avg_wait_minutes": 42.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 6,
+      "avg_wait_minutes": 43.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 7,
+      "avg_wait_minutes": 42.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 8,
+      "avg_wait_minutes": 41.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 9,
+      "avg_wait_minutes": 40.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 10,
+      "avg_wait_minutes": 42.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 11,
+      "avg_wait_minutes": 42.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 12,
+      "avg_wait_minutes": 71.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 1,
+      "avg_wait_minutes": 155.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 2,
+      "avg_wait_minutes": 148.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 3,
+      "avg_wait_minutes": 83.4
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 4,
+      "avg_wait_minutes": 83.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 5,
+      "avg_wait_minutes": 80.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 6,
+      "avg_wait_minutes": 82.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 7,
+      "avg_wait_minutes": 82.4
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 8,
+      "avg_wait_minutes": 80.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 9,
+      "avg_wait_minutes": 81.4
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 10,
+      "avg_wait_minutes": 82.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 11,
+      "avg_wait_minutes": 82.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 12,
+      "avg_wait_minutes": 150.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 1,
+      "avg_wait_minutes": 77.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 2,
+      "avg_wait_minutes": 79.4
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 3,
+      "avg_wait_minutes": 47.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 4,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 5,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 6,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 7,
+      "avg_wait_minutes": 48.1
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 8,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 9,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 10,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 11,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 12,
+      "avg_wait_minutes": 81.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 1,
+      "avg_wait_minutes": 78.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 2,
+      "avg_wait_minutes": 79.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 3,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 4,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 5,
+      "avg_wait_minutes": 47.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 6,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 7,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 8,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 9,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 10,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 11,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 12,
+      "avg_wait_minutes": 81.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 1,
+      "avg_wait_minutes": 81.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 2,
+      "avg_wait_minutes": 78.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 3,
+      "avg_wait_minutes": 46.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 4,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 5,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 6,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 7,
+      "avg_wait_minutes": 47.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 8,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 9,
+      "avg_wait_minutes": 47.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 10,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 11,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 12,
+      "avg_wait_minutes": 80.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 1,
+      "avg_wait_minutes": 79.1
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 2,
+      "avg_wait_minutes": 79.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 3,
+      "avg_wait_minutes": 46.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 4,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 5,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 6,
+      "avg_wait_minutes": 48.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 7,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 8,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 9,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 10,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 11,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 12,
+      "avg_wait_minutes": 78.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 1,
+      "avg_wait_minutes": 74.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 2,
+      "avg_wait_minutes": 71.2
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 3,
+      "avg_wait_minutes": 42.0
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 4,
+      "avg_wait_minutes": 43.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 5,
+      "avg_wait_minutes": 40.5
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 6,
+      "avg_wait_minutes": 43.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 7,
+      "avg_wait_minutes": 42.6
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 8,
+      "avg_wait_minutes": 41.7
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 9,
+      "avg_wait_minutes": 43.8
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 10,
+      "avg_wait_minutes": 42.4
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 11,
+      "avg_wait_minutes": 42.9
+    },
+    {
+      "site": "All Sites",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 12,
+      "avg_wait_minutes": 71.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 1,
+      "avg_wait_minutes": 69.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 2,
+      "avg_wait_minutes": 72.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 3,
+      "avg_wait_minutes": 46.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 4,
+      "avg_wait_minutes": 41.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 5,
+      "avg_wait_minutes": 42.5
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 6,
+      "avg_wait_minutes": 41.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 7,
+      "avg_wait_minutes": 41.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 8,
+      "avg_wait_minutes": 45.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 9,
+      "avg_wait_minutes": 41.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 10,
+      "avg_wait_minutes": 41.9
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 11,
+      "avg_wait_minutes": 42.9
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 12,
+      "avg_wait_minutes": 69.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 1,
+      "avg_wait_minutes": 162.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 2,
+      "avg_wait_minutes": 144.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 3,
+      "avg_wait_minutes": 78.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 4,
+      "avg_wait_minutes": 84.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 5,
+      "avg_wait_minutes": 79.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 6,
+      "avg_wait_minutes": 84.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 7,
+      "avg_wait_minutes": 84.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 8,
+      "avg_wait_minutes": 79.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 9,
+      "avg_wait_minutes": 77.9
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 10,
+      "avg_wait_minutes": 82.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 11,
+      "avg_wait_minutes": 86.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 12,
+      "avg_wait_minutes": 146.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 1,
+      "avg_wait_minutes": 77.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 2,
+      "avg_wait_minutes": 77.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 3,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 4,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 5,
+      "avg_wait_minutes": 45.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 6,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 7,
+      "avg_wait_minutes": 49.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 8,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 9,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 10,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 11,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 12,
+      "avg_wait_minutes": 85.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 1,
+      "avg_wait_minutes": 78.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 2,
+      "avg_wait_minutes": 78.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 3,
+      "avg_wait_minutes": 48.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 4,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 5,
+      "avg_wait_minutes": 45.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 6,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 7,
+      "avg_wait_minutes": 48.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 8,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 9,
+      "avg_wait_minutes": 46.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 10,
+      "avg_wait_minutes": 48.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 11,
+      "avg_wait_minutes": 49.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 12,
+      "avg_wait_minutes": 90.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 1,
+      "avg_wait_minutes": 83.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 2,
+      "avg_wait_minutes": 78.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 3,
+      "avg_wait_minutes": 46.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 4,
+      "avg_wait_minutes": 48.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 5,
+      "avg_wait_minutes": 46.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 6,
+      "avg_wait_minutes": 47.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 7,
+      "avg_wait_minutes": 49.9
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 8,
+      "avg_wait_minutes": 49.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 9,
+      "avg_wait_minutes": 47.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 10,
+      "avg_wait_minutes": 45.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 11,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 12,
+      "avg_wait_minutes": 80.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 1,
+      "avg_wait_minutes": 80.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 2,
+      "avg_wait_minutes": 84.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 3,
+      "avg_wait_minutes": 44.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 4,
+      "avg_wait_minutes": 44.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 5,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 6,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 7,
+      "avg_wait_minutes": 43.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 8,
+      "avg_wait_minutes": 47.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 9,
+      "avg_wait_minutes": 48.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 10,
+      "avg_wait_minutes": 45.7
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 11,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 12,
+      "avg_wait_minutes": 77.0
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 1,
+      "avg_wait_minutes": 79.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 2,
+      "avg_wait_minutes": 68.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 3,
+      "avg_wait_minutes": 39.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 4,
+      "avg_wait_minutes": 43.2
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 5,
+      "avg_wait_minutes": 39.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 6,
+      "avg_wait_minutes": 43.9
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 7,
+      "avg_wait_minutes": 42.4
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 8,
+      "avg_wait_minutes": 41.8
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 9,
+      "avg_wait_minutes": 45.1
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 10,
+      "avg_wait_minutes": 44.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 11,
+      "avg_wait_minutes": 44.6
+    },
+    {
+      "site": "Lakeside General",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 12,
+      "avg_wait_minutes": 67.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 1,
+      "avg_wait_minutes": 70.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 2,
+      "avg_wait_minutes": 69.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 3,
+      "avg_wait_minutes": 43.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 4,
+      "avg_wait_minutes": 41.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 5,
+      "avg_wait_minutes": 43.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 6,
+      "avg_wait_minutes": 45.0
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 7,
+      "avg_wait_minutes": 40.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 8,
+      "avg_wait_minutes": 39.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 9,
+      "avg_wait_minutes": 39.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 10,
+      "avg_wait_minutes": 42.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 11,
+      "avg_wait_minutes": 43.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 12,
+      "avg_wait_minutes": 72.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 1,
+      "avg_wait_minutes": 145.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 2,
+      "avg_wait_minutes": 147.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 3,
+      "avg_wait_minutes": 86.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 4,
+      "avg_wait_minutes": 80.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 5,
+      "avg_wait_minutes": 83.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 6,
+      "avg_wait_minutes": 79.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 7,
+      "avg_wait_minutes": 86.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 8,
+      "avg_wait_minutes": 77.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 9,
+      "avg_wait_minutes": 82.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 10,
+      "avg_wait_minutes": 81.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 11,
+      "avg_wait_minutes": 82.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 12,
+      "avg_wait_minutes": 161.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 1,
+      "avg_wait_minutes": 83.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 2,
+      "avg_wait_minutes": 77.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 3,
+      "avg_wait_minutes": 48.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 4,
+      "avg_wait_minutes": 45.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 5,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 6,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 7,
+      "avg_wait_minutes": 49.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 8,
+      "avg_wait_minutes": 45.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 9,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 10,
+      "avg_wait_minutes": 49.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 11,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 12,
+      "avg_wait_minutes": 78.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 1,
+      "avg_wait_minutes": 81.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 2,
+      "avg_wait_minutes": 79.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 3,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 4,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 5,
+      "avg_wait_minutes": 47.0
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 6,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 7,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 8,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 9,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 10,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 11,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 12,
+      "avg_wait_minutes": 76.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 1,
+      "avg_wait_minutes": 81.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 2,
+      "avg_wait_minutes": 72.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 3,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 4,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 5,
+      "avg_wait_minutes": 45.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 6,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 7,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 8,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 9,
+      "avg_wait_minutes": 47.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 10,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 11,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 12,
+      "avg_wait_minutes": 82.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 1,
+      "avg_wait_minutes": 80.0
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 2,
+      "avg_wait_minutes": 77.0
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 3,
+      "avg_wait_minutes": 48.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 4,
+      "avg_wait_minutes": 46.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 5,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 6,
+      "avg_wait_minutes": 47.8
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 7,
+      "avg_wait_minutes": 45.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 8,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 9,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 10,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 11,
+      "avg_wait_minutes": 44.3
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 12,
+      "avg_wait_minutes": 83.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 1,
+      "avg_wait_minutes": 73.6
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 2,
+      "avg_wait_minutes": 72.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 3,
+      "avg_wait_minutes": 41.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 4,
+      "avg_wait_minutes": 45.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 5,
+      "avg_wait_minutes": 41.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 6,
+      "avg_wait_minutes": 41.2
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 7,
+      "avg_wait_minutes": 42.5
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 8,
+      "avg_wait_minutes": 43.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 9,
+      "avg_wait_minutes": 41.1
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 10,
+      "avg_wait_minutes": 41.7
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 11,
+      "avg_wait_minutes": 41.4
+    },
+    {
+      "site": "Mercy Heights",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 12,
+      "avg_wait_minutes": 75.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 1,
+      "avg_wait_minutes": 74.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 2,
+      "avg_wait_minutes": 73.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 3,
+      "avg_wait_minutes": 42.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 4,
+      "avg_wait_minutes": 42.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 5,
+      "avg_wait_minutes": 42.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 6,
+      "avg_wait_minutes": 43.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 7,
+      "avg_wait_minutes": 44.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 8,
+      "avg_wait_minutes": 43.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 9,
+      "avg_wait_minutes": 41.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 10,
+      "avg_wait_minutes": 44.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 11,
+      "avg_wait_minutes": 40.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 12,
+      "avg_wait_minutes": 67.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 1,
+      "avg_wait_minutes": 152.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 2,
+      "avg_wait_minutes": 160.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 3,
+      "avg_wait_minutes": 85.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 4,
+      "avg_wait_minutes": 84.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 5,
+      "avg_wait_minutes": 81.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 6,
+      "avg_wait_minutes": 81.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 7,
+      "avg_wait_minutes": 79.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 8,
+      "avg_wait_minutes": 84.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 9,
+      "avg_wait_minutes": 85.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 10,
+      "avg_wait_minutes": 79.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 11,
+      "avg_wait_minutes": 82.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 12,
+      "avg_wait_minutes": 143.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 1,
+      "avg_wait_minutes": 74.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 2,
+      "avg_wait_minutes": 83.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 3,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 4,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 5,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 6,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 7,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 8,
+      "avg_wait_minutes": 51.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 9,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 10,
+      "avg_wait_minutes": 47.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 11,
+      "avg_wait_minutes": 46.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 12,
+      "avg_wait_minutes": 81.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 1,
+      "avg_wait_minutes": 76.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 2,
+      "avg_wait_minutes": 82.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 3,
+      "avg_wait_minutes": 46.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 4,
+      "avg_wait_minutes": 48.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 5,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 6,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 7,
+      "avg_wait_minutes": 49.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 8,
+      "avg_wait_minutes": 46.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 9,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 10,
+      "avg_wait_minutes": 43.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 11,
+      "avg_wait_minutes": 48.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 12,
+      "avg_wait_minutes": 79.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 1,
+      "avg_wait_minutes": 81.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 2,
+      "avg_wait_minutes": 79.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 3,
+      "avg_wait_minutes": 46.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 4,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 5,
+      "avg_wait_minutes": 48.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 6,
+      "avg_wait_minutes": 46.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 7,
+      "avg_wait_minutes": 46.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 8,
+      "avg_wait_minutes": 48.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 9,
+      "avg_wait_minutes": 47.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 10,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 11,
+      "avg_wait_minutes": 47.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 12,
+      "avg_wait_minutes": 82.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 1,
+      "avg_wait_minutes": 79.9
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 2,
+      "avg_wait_minutes": 78.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 3,
+      "avg_wait_minutes": 45.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 4,
+      "avg_wait_minutes": 46.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 5,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 6,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 7,
+      "avg_wait_minutes": 48.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 8,
+      "avg_wait_minutes": 47.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 9,
+      "avg_wait_minutes": 47.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 10,
+      "avg_wait_minutes": 47.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 11,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 12,
+      "avg_wait_minutes": 74.1
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 1,
+      "avg_wait_minutes": 74.3
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 2,
+      "avg_wait_minutes": 72.6
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 3,
+      "avg_wait_minutes": 43.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 4,
+      "avg_wait_minutes": 43.8
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 5,
+      "avg_wait_minutes": 41.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 6,
+      "avg_wait_minutes": 45.5
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 7,
+      "avg_wait_minutes": 41.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 8,
+      "avg_wait_minutes": 42.0
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 9,
+      "avg_wait_minutes": 44.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 10,
+      "avg_wait_minutes": 41.2
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 11,
+      "avg_wait_minutes": 42.7
+    },
+    {
+      "site": "Northgate Regional",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 12,
+      "avg_wait_minutes": 68.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 1,
+      "avg_wait_minutes": 64.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 2,
+      "avg_wait_minutes": 67.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 3,
+      "avg_wait_minutes": 39.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 4,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 5,
+      "avg_wait_minutes": 41.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 6,
+      "avg_wait_minutes": 43.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 7,
+      "avg_wait_minutes": 42.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 8,
+      "avg_wait_minutes": 38.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 9,
+      "avg_wait_minutes": 40.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 10,
+      "avg_wait_minutes": 42.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 11,
+      "avg_wait_minutes": 44.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sun",
+      "weekday_index": 0,
+      "month_index": 12,
+      "avg_wait_minutes": 77.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 1,
+      "avg_wait_minutes": 161.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 2,
+      "avg_wait_minutes": 142.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 3,
+      "avg_wait_minutes": 82.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 4,
+      "avg_wait_minutes": 82.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 5,
+      "avg_wait_minutes": 78.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 6,
+      "avg_wait_minutes": 86.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 7,
+      "avg_wait_minutes": 80.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 8,
+      "avg_wait_minutes": 82.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 9,
+      "avg_wait_minutes": 79.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 10,
+      "avg_wait_minutes": 88.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 11,
+      "avg_wait_minutes": 79.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Mon",
+      "weekday_index": 1,
+      "month_index": 12,
+      "avg_wait_minutes": 149.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 1,
+      "avg_wait_minutes": 75.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 2,
+      "avg_wait_minutes": 79.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 3,
+      "avg_wait_minutes": 47.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 4,
+      "avg_wait_minutes": 47.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 5,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 6,
+      "avg_wait_minutes": 47.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 7,
+      "avg_wait_minutes": 45.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 8,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 9,
+      "avg_wait_minutes": 46.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 10,
+      "avg_wait_minutes": 46.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 11,
+      "avg_wait_minutes": 48.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Tue",
+      "weekday_index": 2,
+      "month_index": 12,
+      "avg_wait_minutes": 80.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 1,
+      "avg_wait_minutes": 76.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 2,
+      "avg_wait_minutes": 79.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 3,
+      "avg_wait_minutes": 46.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 4,
+      "avg_wait_minutes": 44.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 5,
+      "avg_wait_minutes": 48.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 6,
+      "avg_wait_minutes": 51.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 7,
+      "avg_wait_minutes": 48.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 8,
+      "avg_wait_minutes": 45.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 9,
+      "avg_wait_minutes": 45.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 10,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 11,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Wed",
+      "weekday_index": 3,
+      "month_index": 12,
+      "avg_wait_minutes": 78.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 1,
+      "avg_wait_minutes": 80.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 2,
+      "avg_wait_minutes": 82.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 3,
+      "avg_wait_minutes": 44.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 4,
+      "avg_wait_minutes": 49.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 5,
+      "avg_wait_minutes": 50.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 6,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 7,
+      "avg_wait_minutes": 46.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 8,
+      "avg_wait_minutes": 49.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 9,
+      "avg_wait_minutes": 47.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 10,
+      "avg_wait_minutes": 47.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 11,
+      "avg_wait_minutes": 48.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Thu",
+      "weekday_index": 4,
+      "month_index": 12,
+      "avg_wait_minutes": 76.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 1,
+      "avg_wait_minutes": 76.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 2,
+      "avg_wait_minutes": 77.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 3,
+      "avg_wait_minutes": 49.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 4,
+      "avg_wait_minutes": 47.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 5,
+      "avg_wait_minutes": 45.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 6,
+      "avg_wait_minutes": 49.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 7,
+      "avg_wait_minutes": 46.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 8,
+      "avg_wait_minutes": 47.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 9,
+      "avg_wait_minutes": 45.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 10,
+      "avg_wait_minutes": 46.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 11,
+      "avg_wait_minutes": 46.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Fri",
+      "weekday_index": 5,
+      "month_index": 12,
+      "avg_wait_minutes": 79.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 1,
+      "avg_wait_minutes": 69.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 2,
+      "avg_wait_minutes": 71.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 3,
+      "avg_wait_minutes": 44.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 4,
+      "avg_wait_minutes": 43.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 5,
+      "avg_wait_minutes": 39.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 6,
+      "avg_wait_minutes": 43.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 7,
+      "avg_wait_minutes": 44.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 8,
+      "avg_wait_minutes": 39.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 9,
+      "avg_wait_minutes": 44.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 10,
+      "avg_wait_minutes": 41.7
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 11,
+      "avg_wait_minutes": 43.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "weekday": "Sat",
+      "weekday_index": 6,
+      "month_index": 12,
+      "avg_wait_minutes": 75.0
+    }
+  ]
+}

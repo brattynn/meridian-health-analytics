@@ -1,0 +1,46 @@
+{
+  "admissions_trend": {
+    "rows": 120,
+    "file": "admissions_trend.json"
+  },
+  "er_wait_heatmap": {
+    "rows": 420,
+    "file": "er_wait_heatmap.json"
+  },
+  "er_wait_trend": {
+    "rows": 120,
+    "file": "er_wait_trend.json"
+  },
+  "kpi_summary": {
+    "rows": 5,
+    "file": "kpi_summary.json"
+  },
+  "readmission_by_department": {
+    "rows": 30,
+    "file": "readmission_by_department.json"
+  },
+  "readmission_by_payer_controlled": {
+    "rows": 24,
+    "file": "readmission_by_payer_controlled.json"
+  },
+  "readmission_by_payer_naive": {
+    "rows": 4,
+    "file": "readmission_by_payer_naive.json"
+  },
+  "readmission_trend": {
+    "rows": 40,
+    "file": "readmission_trend.json"
+  },
+  "site_cost_trend": {
+    "rows": 96,
+    "file": "site_cost_trend.json"
+  },
+  "site_summary": {
+    "rows": 4,
+    "file": "site_summary.json"
+  },
+  "staffing_vs_wait": {
+    "rows": 428,
+    "file": "staffing_vs_wait.json"
+  }
+}

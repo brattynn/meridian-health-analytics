@@ -1,0 +1,485 @@
+{
+  "sql": "-- Monthly average cost per case by site -- shows the network-wide inflation trend\n-- and Riverside's persistent cost gap versus the other three sites.\nselect\n  strftime('%Y-%m', admit_datetime) as month,\n  site,\n  round(avg(cost), 0) as avg_cost_per_case\nfrom encounters\ngroup by month, site\norder by month, site;",
+  "rows": [
+    {
+      "month": "2024-07",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5484.0
+    },
+    {
+      "month": "2024-07",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5722.0
+    },
+    {
+      "month": "2024-07",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5903.0
+    },
+    {
+      "month": "2024-07",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7994.0
+    },
+    {
+      "month": "2024-08",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5293.0
+    },
+    {
+      "month": "2024-08",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5830.0
+    },
+    {
+      "month": "2024-08",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5897.0
+    },
+    {
+      "month": "2024-08",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8012.0
+    },
+    {
+      "month": "2024-09",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5509.0
+    },
+    {
+      "month": "2024-09",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5645.0
+    },
+    {
+      "month": "2024-09",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5933.0
+    },
+    {
+      "month": "2024-09",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8245.0
+    },
+    {
+      "month": "2024-10",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5688.0
+    },
+    {
+      "month": "2024-10",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5701.0
+    },
+    {
+      "month": "2024-10",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5852.0
+    },
+    {
+      "month": "2024-10",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8118.0
+    },
+    {
+      "month": "2024-11",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5583.0
+    },
+    {
+      "month": "2024-11",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5679.0
+    },
+    {
+      "month": "2024-11",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5848.0
+    },
+    {
+      "month": "2024-11",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7954.0
+    },
+    {
+      "month": "2024-12",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5044.0
+    },
+    {
+      "month": "2024-12",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5258.0
+    },
+    {
+      "month": "2024-12",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5490.0
+    },
+    {
+      "month": "2024-12",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7428.0
+    },
+    {
+      "month": "2025-01",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5242.0
+    },
+    {
+      "month": "2025-01",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5389.0
+    },
+    {
+      "month": "2025-01",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5668.0
+    },
+    {
+      "month": "2025-01",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7376.0
+    },
+    {
+      "month": "2025-02",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5105.0
+    },
+    {
+      "month": "2025-02",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5200.0
+    },
+    {
+      "month": "2025-02",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5385.0
+    },
+    {
+      "month": "2025-02",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7264.0
+    },
+    {
+      "month": "2025-03",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5747.0
+    },
+    {
+      "month": "2025-03",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5890.0
+    },
+    {
+      "month": "2025-03",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6038.0
+    },
+    {
+      "month": "2025-03",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8227.0
+    },
+    {
+      "month": "2025-04",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5764.0
+    },
+    {
+      "month": "2025-04",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5956.0
+    },
+    {
+      "month": "2025-04",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6044.0
+    },
+    {
+      "month": "2025-04",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8238.0
+    },
+    {
+      "month": "2025-05",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5547.0
+    },
+    {
+      "month": "2025-05",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5814.0
+    },
+    {
+      "month": "2025-05",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5880.0
+    },
+    {
+      "month": "2025-05",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8194.0
+    },
+    {
+      "month": "2025-06",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5516.0
+    },
+    {
+      "month": "2025-06",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5950.0
+    },
+    {
+      "month": "2025-06",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6113.0
+    },
+    {
+      "month": "2025-06",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8414.0
+    },
+    {
+      "month": "2025-07",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5864.0
+    },
+    {
+      "month": "2025-07",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6030.0
+    },
+    {
+      "month": "2025-07",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6222.0
+    },
+    {
+      "month": "2025-07",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8319.0
+    },
+    {
+      "month": "2025-08",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5767.0
+    },
+    {
+      "month": "2025-08",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6089.0
+    },
+    {
+      "month": "2025-08",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6114.0
+    },
+    {
+      "month": "2025-08",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8164.0
+    },
+    {
+      "month": "2025-09",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5664.0
+    },
+    {
+      "month": "2025-09",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5973.0
+    },
+    {
+      "month": "2025-09",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6078.0
+    },
+    {
+      "month": "2025-09",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8205.0
+    },
+    {
+      "month": "2025-10",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5651.0
+    },
+    {
+      "month": "2025-10",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6040.0
+    },
+    {
+      "month": "2025-10",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6195.0
+    },
+    {
+      "month": "2025-10",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8352.0
+    },
+    {
+      "month": "2025-11",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5796.0
+    },
+    {
+      "month": "2025-11",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5894.0
+    },
+    {
+      "month": "2025-11",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6173.0
+    },
+    {
+      "month": "2025-11",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8183.0
+    },
+    {
+      "month": "2025-12",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5118.0
+    },
+    {
+      "month": "2025-12",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5613.0
+    },
+    {
+      "month": "2025-12",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5815.0
+    },
+    {
+      "month": "2025-12",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7753.0
+    },
+    {
+      "month": "2026-01",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5299.0
+    },
+    {
+      "month": "2026-01",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5580.0
+    },
+    {
+      "month": "2026-01",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5544.0
+    },
+    {
+      "month": "2026-01",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7602.0
+    },
+    {
+      "month": "2026-02",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5217.0
+    },
+    {
+      "month": "2026-02",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 5542.0
+    },
+    {
+      "month": "2026-02",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 5729.0
+    },
+    {
+      "month": "2026-02",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 7523.0
+    },
+    {
+      "month": "2026-03",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5965.0
+    },
+    {
+      "month": "2026-03",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6254.0
+    },
+    {
+      "month": "2026-03",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6407.0
+    },
+    {
+      "month": "2026-03",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8541.0
+    },
+    {
+      "month": "2026-04",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5706.0
+    },
+    {
+      "month": "2026-04",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6200.0
+    },
+    {
+      "month": "2026-04",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6626.0
+    },
+    {
+      "month": "2026-04",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8692.0
+    },
+    {
+      "month": "2026-05",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5859.0
+    },
+    {
+      "month": "2026-05",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6059.0
+    },
+    {
+      "month": "2026-05",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6331.0
+    },
+    {
+      "month": "2026-05",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8422.0
+    },
+    {
+      "month": "2026-06",
+      "site": "Lakeside General",
+      "avg_cost_per_case": 5695.0
+    },
+    {
+      "month": "2026-06",
+      "site": "Mercy Heights",
+      "avg_cost_per_case": 6065.0
+    },
+    {
+      "month": "2026-06",
+      "site": "Northgate Regional",
+      "avg_cost_per_case": 6140.0
+    },
+    {
+      "month": "2026-06",
+      "site": "Riverside Medical Center",
+      "avg_cost_per_case": 8486.0
+    }
+  ]
+}

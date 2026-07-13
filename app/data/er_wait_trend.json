@@ -1,0 +1,725 @@
+{
+  "sql": "-- Monthly average ER wait time and the share of visits with a \"long wait\" (>90 min).\n-- 'All Sites' rollup plus per-site rows for the global site filter.\nselect\n  'All Sites' as site,\n  strftime('%Y-%m', admit_datetime) as month,\n  round(avg(wait_time_minutes), 1) as avg_wait_minutes,\n  round(100.0 * avg(case when wait_time_minutes > 90 then 1.0 else 0.0 end), 1) as long_wait_pct\nfrom encounters\nwhere is_er_visit = 1\ngroup by month\nunion all\nselect\n  site,\n  strftime('%Y-%m', admit_datetime) as month,\n  round(avg(wait_time_minutes), 1) as avg_wait_minutes,\n  round(100.0 * avg(case when wait_time_minutes > 90 then 1.0 else 0.0 end), 1) as long_wait_pct\nfrom encounters\nwhere is_er_visit = 1\ngroup by site, month\norder by site, month;",
+  "rows": [
+    {
+      "site": "All Sites",
+      "month": "2024-07",
+      "avg_wait_minutes": 54.6,
+      "long_wait_pct": 8.2
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-08",
+      "avg_wait_minutes": 51.7,
+      "long_wait_pct": 5.6
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-09",
+      "avg_wait_minutes": 54.2,
+      "long_wait_pct": 9.2
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-10",
+      "avg_wait_minutes": 50.9,
+      "long_wait_pct": 5.0
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-11",
+      "avg_wait_minutes": 51.5,
+      "long_wait_pct": 5.6
+    },
+    {
+      "site": "All Sites",
+      "month": "2024-12",
+      "avg_wait_minutes": 90.6,
+      "long_wait_pct": 38.7
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-01",
+      "avg_wait_minutes": 90.0,
+      "long_wait_pct": 35.8
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-02",
+      "avg_wait_minutes": 86.1,
+      "long_wait_pct": 34.5
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-03",
+      "avg_wait_minutes": 52.2,
+      "long_wait_pct": 7.2
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-04",
+      "avg_wait_minutes": 52.1,
+      "long_wait_pct": 6.0
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-05",
+      "avg_wait_minutes": 52.5,
+      "long_wait_pct": 6.6
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-06",
+      "avg_wait_minutes": 54.1,
+      "long_wait_pct": 7.7
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-07",
+      "avg_wait_minutes": 51.8,
+      "long_wait_pct": 6.0
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-08",
+      "avg_wait_minutes": 51.6,
+      "long_wait_pct": 6.3
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-09",
+      "avg_wait_minutes": 52.9,
+      "long_wait_pct": 6.5
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-10",
+      "avg_wait_minutes": 52.8,
+      "long_wait_pct": 6.7
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-11",
+      "avg_wait_minutes": 52.7,
+      "long_wait_pct": 6.9
+    },
+    {
+      "site": "All Sites",
+      "month": "2025-12",
+      "avg_wait_minutes": 94.8,
+      "long_wait_pct": 41.2
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-01",
+      "avg_wait_minutes": 90.4,
+      "long_wait_pct": 37.6
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-02",
+      "avg_wait_minutes": 94.9,
+      "long_wait_pct": 41.2
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-03",
+      "avg_wait_minutes": 54.7,
+      "long_wait_pct": 8.4
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-04",
+      "avg_wait_minutes": 53.2,
+      "long_wait_pct": 7.3
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-05",
+      "avg_wait_minutes": 50.8,
+      "long_wait_pct": 5.5
+    },
+    {
+      "site": "All Sites",
+      "month": "2026-06",
+      "avg_wait_minutes": 54.1,
+      "long_wait_pct": 7.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-07",
+      "avg_wait_minutes": 56.9,
+      "long_wait_pct": 11.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-08",
+      "avg_wait_minutes": 52.7,
+      "long_wait_pct": 4.4
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-09",
+      "avg_wait_minutes": 55.1,
+      "long_wait_pct": 10.3
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-10",
+      "avg_wait_minutes": 50.4,
+      "long_wait_pct": 4.3
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-11",
+      "avg_wait_minutes": 53.1,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2024-12",
+      "avg_wait_minutes": 88.5,
+      "long_wait_pct": 37.0
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-01",
+      "avg_wait_minutes": 93.0,
+      "long_wait_pct": 39.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-02",
+      "avg_wait_minutes": 83.4,
+      "long_wait_pct": 32.8
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-03",
+      "avg_wait_minutes": 52.1,
+      "long_wait_pct": 5.8
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-04",
+      "avg_wait_minutes": 50.9,
+      "long_wait_pct": 4.4
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-05",
+      "avg_wait_minutes": 51.7,
+      "long_wait_pct": 7.2
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-06",
+      "avg_wait_minutes": 54.3,
+      "long_wait_pct": 7.7
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-07",
+      "avg_wait_minutes": 50.6,
+      "long_wait_pct": 3.8
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-08",
+      "avg_wait_minutes": 51.4,
+      "long_wait_pct": 6.3
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-09",
+      "avg_wait_minutes": 51.4,
+      "long_wait_pct": 3.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-10",
+      "avg_wait_minutes": 53.2,
+      "long_wait_pct": 7.7
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-11",
+      "avg_wait_minutes": 54.6,
+      "long_wait_pct": 8.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2025-12",
+      "avg_wait_minutes": 95.3,
+      "long_wait_pct": 43.9
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-01",
+      "avg_wait_minutes": 92.6,
+      "long_wait_pct": 36.8
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-02",
+      "avg_wait_minutes": 95.7,
+      "long_wait_pct": 41.3
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-03",
+      "avg_wait_minutes": 53.4,
+      "long_wait_pct": 8.3
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-04",
+      "avg_wait_minutes": 54.2,
+      "long_wait_pct": 8.7
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-05",
+      "avg_wait_minutes": 50.2,
+      "long_wait_pct": 5.8
+    },
+    {
+      "site": "Lakeside General",
+      "month": "2026-06",
+      "avg_wait_minutes": 53.9,
+      "long_wait_pct": 9.6
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-07",
+      "avg_wait_minutes": 53.4,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-08",
+      "avg_wait_minutes": 49.6,
+      "long_wait_pct": 3.6
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-09",
+      "avg_wait_minutes": 55.2,
+      "long_wait_pct": 10.7
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-10",
+      "avg_wait_minutes": 51.4,
+      "long_wait_pct": 5.1
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-11",
+      "avg_wait_minutes": 51.9,
+      "long_wait_pct": 6.5
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2024-12",
+      "avg_wait_minutes": 95.5,
+      "long_wait_pct": 41.0
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-01",
+      "avg_wait_minutes": 87.9,
+      "long_wait_pct": 35.6
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-02",
+      "avg_wait_minutes": 86.7,
+      "long_wait_pct": 33.2
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-03",
+      "avg_wait_minutes": 53.9,
+      "long_wait_pct": 10.7
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-04",
+      "avg_wait_minutes": 54.0,
+      "long_wait_pct": 7.5
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-05",
+      "avg_wait_minutes": 52.9,
+      "long_wait_pct": 6.7
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-06",
+      "avg_wait_minutes": 53.0,
+      "long_wait_pct": 6.6
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-07",
+      "avg_wait_minutes": 53.1,
+      "long_wait_pct": 9.1
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-08",
+      "avg_wait_minutes": 52.0,
+      "long_wait_pct": 7.5
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-09",
+      "avg_wait_minutes": 52.7,
+      "long_wait_pct": 5.8
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-10",
+      "avg_wait_minutes": 52.7,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-11",
+      "avg_wait_minutes": 51.0,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2025-12",
+      "avg_wait_minutes": 96.5,
+      "long_wait_pct": 42.9
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-01",
+      "avg_wait_minutes": 92.9,
+      "long_wait_pct": 41.2
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-02",
+      "avg_wait_minutes": 90.4,
+      "long_wait_pct": 37.9
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-03",
+      "avg_wait_minutes": 54.7,
+      "long_wait_pct": 7.6
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-04",
+      "avg_wait_minutes": 49.8,
+      "long_wait_pct": 4.0
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-05",
+      "avg_wait_minutes": 50.5,
+      "long_wait_pct": 4.8
+    },
+    {
+      "site": "Mercy Heights",
+      "month": "2026-06",
+      "avg_wait_minutes": 53.8,
+      "long_wait_pct": 8.0
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-07",
+      "avg_wait_minutes": 55.5,
+      "long_wait_pct": 8.1
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-08",
+      "avg_wait_minutes": 51.0,
+      "long_wait_pct": 5.9
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-09",
+      "avg_wait_minutes": 53.4,
+      "long_wait_pct": 8.9
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-10",
+      "avg_wait_minutes": 50.5,
+      "long_wait_pct": 5.0
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-11",
+      "avg_wait_minutes": 50.3,
+      "long_wait_pct": 5.5
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2024-12",
+      "avg_wait_minutes": 88.5,
+      "long_wait_pct": 39.1
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-01",
+      "avg_wait_minutes": 90.1,
+      "long_wait_pct": 35.6
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-02",
+      "avg_wait_minutes": 90.6,
+      "long_wait_pct": 38.3
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-03",
+      "avg_wait_minutes": 50.7,
+      "long_wait_pct": 6.0
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-04",
+      "avg_wait_minutes": 51.7,
+      "long_wait_pct": 6.1
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-05",
+      "avg_wait_minutes": 52.5,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-06",
+      "avg_wait_minutes": 53.1,
+      "long_wait_pct": 6.5
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-07",
+      "avg_wait_minutes": 50.9,
+      "long_wait_pct": 5.1
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-08",
+      "avg_wait_minutes": 53.4,
+      "long_wait_pct": 7.2
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-09",
+      "avg_wait_minutes": 56.3,
+      "long_wait_pct": 10.7
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-10",
+      "avg_wait_minutes": 51.2,
+      "long_wait_pct": 4.6
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-11",
+      "avg_wait_minutes": 53.3,
+      "long_wait_pct": 6.5
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2025-12",
+      "avg_wait_minutes": 91.7,
+      "long_wait_pct": 37.9
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-01",
+      "avg_wait_minutes": 89.3,
+      "long_wait_pct": 38.2
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-02",
+      "avg_wait_minutes": 98.6,
+      "long_wait_pct": 44.5
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-03",
+      "avg_wait_minutes": 56.7,
+      "long_wait_pct": 10.3
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-04",
+      "avg_wait_minutes": 54.5,
+      "long_wait_pct": 8.4
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-05",
+      "avg_wait_minutes": 51.8,
+      "long_wait_pct": 5.0
+    },
+    {
+      "site": "Northgate Regional",
+      "month": "2026-06",
+      "avg_wait_minutes": 54.2,
+      "long_wait_pct": 7.3
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-07",
+      "avg_wait_minutes": 52.8,
+      "long_wait_pct": 6.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-08",
+      "avg_wait_minutes": 53.8,
+      "long_wait_pct": 8.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-09",
+      "avg_wait_minutes": 53.3,
+      "long_wait_pct": 6.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-10",
+      "avg_wait_minutes": 51.4,
+      "long_wait_pct": 5.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-11",
+      "avg_wait_minutes": 50.6,
+      "long_wait_pct": 3.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2024-12",
+      "avg_wait_minutes": 89.2,
+      "long_wait_pct": 37.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-01",
+      "avg_wait_minutes": 89.1,
+      "long_wait_pct": 32.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-02",
+      "avg_wait_minutes": 83.6,
+      "long_wait_pct": 33.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-03",
+      "avg_wait_minutes": 51.9,
+      "long_wait_pct": 6.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-04",
+      "avg_wait_minutes": 51.8,
+      "long_wait_pct": 5.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-05",
+      "avg_wait_minutes": 52.8,
+      "long_wait_pct": 6.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-06",
+      "avg_wait_minutes": 56.2,
+      "long_wait_pct": 10.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-07",
+      "avg_wait_minutes": 52.5,
+      "long_wait_pct": 5.9
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-08",
+      "avg_wait_minutes": 49.7,
+      "long_wait_pct": 4.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-09",
+      "avg_wait_minutes": 51.0,
+      "long_wait_pct": 5.5
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-10",
+      "avg_wait_minutes": 53.8,
+      "long_wait_pct": 8.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-11",
+      "avg_wait_minutes": 52.2,
+      "long_wait_pct": 6.0
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2025-12",
+      "avg_wait_minutes": 95.6,
+      "long_wait_pct": 40.1
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-01",
+      "avg_wait_minutes": 87.1,
+      "long_wait_pct": 34.6
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-02",
+      "avg_wait_minutes": 94.9,
+      "long_wait_pct": 41.4
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-03",
+      "avg_wait_minutes": 53.9,
+      "long_wait_pct": 7.8
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-04",
+      "avg_wait_minutes": 54.4,
+      "long_wait_pct": 8.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-05",
+      "avg_wait_minutes": 50.9,
+      "long_wait_pct": 6.2
+    },
+    {
+      "site": "Riverside Medical Center",
+      "month": "2026-06",
+      "avg_wait_minutes": 54.4,
+      "long_wait_pct": 6.8
+    }
+  ]
+}
